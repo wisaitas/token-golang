@@ -11,4 +11,7 @@ var ENV struct {
 		Password string `env:"PASSWORD" envDefault:"password"`
 		Name     string `env:"NAME" envDefault:"auth-service"`
 	} `envPrefix:"DB_"`
+	JWT struct {
+		Secret string `env:"SECRET" envDefault:"secret"`
+	} `envPrefix:"JWT_"`
 }

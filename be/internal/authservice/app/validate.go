@@ -10,9 +10,8 @@ type validate struct {
 	authValidate appValidate.AuthValidate
 }
 
-func newValidate(
-	validator *validator.Validate,
-) *validate {
+func newValidate() *validate {
+	validator := validator.New()
 	return &validate{
 		authValidate: appValidate.NewAuthValidate(validator),
 	}

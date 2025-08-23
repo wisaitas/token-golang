@@ -7,7 +7,6 @@ import (
 	"token-golang/pkg"
 
 	"github.com/caarlos0/env/v11"
-	"github.com/go-playground/validator/v10"
 	"github.com/gofiber/fiber/v2"
 )
 
@@ -24,11 +23,15 @@ type App struct {
 
 func New() *App {
 	client := newClient()
-	validator := validator.New()
 
 	app := fiber.New()
 
-	validate := newValidate(validator)
+	validate := newValidate()
+	middleware := newMiddleware(app)
+	repository := newRepository(client)
+	service := newService(repository)
+	handler := newHandler(service)
+	newRouter(app, validate, middleware, handler)
 
 	return &App{
 		App:    app,

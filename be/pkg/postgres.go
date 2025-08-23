@@ -21,8 +21,10 @@ func ConnectDB(
 		Logger: logger.Default.LogMode(logger.Silent),
 	})
 	if err != nil {
-		log.Fatalf("Failed to connect to database: %v", err)
+		log.Fatalf("failed to connect to database: %v", err)
 	}
+
+	log.Println("connected to database")
 	return db
 }
 

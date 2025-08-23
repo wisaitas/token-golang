@@ -1,9 +1,11 @@
 package validate
 
 import (
+	"token-golang/internal/authservice"
 	"token-golang/internal/authservice/api/request"
+	"token-golang/pkg"
 
-	"github.com/go-playground/validator"
+	"github.com/go-playground/validator/v10"
 	"github.com/gofiber/fiber/v2"
 )
 
@@ -28,14 +30,14 @@ func (v *authValidate) Login(c *fiber.Ctx) error {
 	req := request.LoginRequest{}
 
 	if err := c.BodyParser(&req); err != nil {
-		return err
+		return c.Status(fiber.StatusBadRequest).JSON(pkg.NewErrorResponse(fiber.StatusBadRequest, err))
 	}
 
 	if err := v.validator.Struct(&req); err != nil {
-		return err
+		return c.Status(fiber.StatusBadRequest).JSON(pkg.NewErrorResponse(fiber.StatusBadRequest, err))
 	}
 
-	c.Locals("req", req)
+	c.Locals(authservice.Request, req)
 	return c.Next()
 }
 
@@ -43,13 +45,13 @@ func (v *authValidate) Register(c *fiber.Ctx) error {
 	req := request.RegisterRequest{}
 
 	if err := c.BodyParser(&req); err != nil {
-		return err
+		return c.Status(fiber.StatusBadRequest).JSON(pkg.NewErrorResponse(fiber.StatusBadRequest, err))
 	}
 
 	if err := v.validator.Struct(&req); err != nil {
-		return err
+		return c.Status(fiber.StatusBadRequest).JSON(pkg.NewErrorResponse(fiber.StatusBadRequest, err))
 	}
 
-	c.Locals("req", req)
+	c.Locals(authservice.Request, req)
 	return c.Next()
 }
